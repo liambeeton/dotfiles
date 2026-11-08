@@ -110,7 +110,7 @@ The full setup does not upgrade packages that are already installed. Run `make b
 | `ghostty` | Terminal, configured in `ghostty/config` |
 | `tmux` | Multiplexer. Press `prefix + I` once to install its plugins |
 | `starship` | Prompt. Setup creates the gruvbox-rainbow preset if you have no config |
-| `eza`, `bat` | `ls` and `cat`, through aliases |
+| `eza`, `bat`, `htop` | `ls`, `cat`, and `top`, through aliases |
 | `ripgrep`, `fd` | Search. `grep` and `find` are not aliased because their flags differ |
 | `fzf` | Fuzzy finder: `ctrl-t` for files, `alt-c` for directories |
 | `atuin` | Searchable history on `ctrl-r`. The up arrow is unchanged |
