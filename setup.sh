@@ -558,7 +558,9 @@ setup_mise() {
 
 install_mise_tools() {
   setup_mise
-  mise install --yes
+  # mise installs .NET into $DOTNET_ROOT when it is set, so a stale one, such as
+  # Homebrew's, would put SDKs in the wrong place. Unset, it uses its own folder.
+  env -u DOTNET_ROOT mise install --yes
   print_success "Tools from mise/config.toml installed"
 }
 
@@ -811,7 +813,7 @@ Usage: ./setup.sh [step]
   ghostty          Link Ghostty config
   tmux             Link tmux config and install its plugin manager
   zsh              Install Oh My Zsh and plugins
-  mise             Install Java, Node.js, Terraform, Terragrunt, and npm packages
+  mise             Install .NET, Java, Node.js, Terraform, Terragrunt, and npm packages
 
 With no step, shows a menu.
 EOF

@@ -2,15 +2,16 @@
 # Apply changes with: make mise
 
 [settings]
-# Use a project's .java-version, .nvmrc, .node-version, .terraform-version, or
-# .terragrunt-version when it has one
-idiomatic_version_file_enable_tools = ["java", "node", "terraform", "terragrunt"]
+# Use a project's .java-version, .nvmrc, .node-version, .terraform-version,
+# .terragrunt-version, or global.json when it has one
+idiomatic_version_file_enable_tools = ["dotnet", "java", "node", "terraform", "terragrunt"]
 
 [settings.java]
 # A version with no vendor, such as 21 in .java-version, means Corretto
 shorthand_vendor = "corretto"
 
 [tools]
+dotnet = "lts"
 # The first version is the default
 java = ["corretto-25", "corretto-21", "corretto-17", "corretto-11", "corretto-8"]
 node = "lts"

@@ -37,7 +37,7 @@ help:
 		'ghostty-install   Link Ghostty config' \
 		'tmux-install      Link tmux config and install its plugin manager' \
 		'terminal-uninstall  Remove Ghostty and tmux config' \
-		'mise              Install Java, Node.js, Terraform, Terragrunt, and npm packages' \
+		'mise              Install .NET, Java, Node.js, Terraform, Terragrunt, and npm packages' \
 		'mise-uninstall    Remove mise files and older version manager files' \
 		'zsh               Install Oh My Zsh and plugins' \
 		'zsh-uninstall     Remove Zsh and Oh My Zsh files' \

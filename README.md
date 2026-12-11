@@ -10,7 +10,7 @@ Personal macOS dotfiles and bootstrap scripts. One command sets up a development
 - VS Code settings, keybindings, and extensions
 - Zsh, Oh My Zsh, plugins, aliases, and shell paths
 - Ghostty and tmux configuration
-- Java, Node.js, Terraform, Terragrunt, and global npm packages through mise
+- .NET, Java, Node.js, Terraform, Terragrunt, and global npm packages through mise
 
 These scripts are personal and intentionally opinionated. Review them before running on a machine you do not want fully reconfigured.
 
@@ -95,7 +95,7 @@ Choose a full setup, tools only, or configuration only from a menu.
 | `make ghostty-install` | Link Ghostty config |
 | `make tmux-install` | Link tmux config and install its plugin manager |
 | `make zsh` | Install Oh My Zsh and plugins |
-| `make mise` | Install Java, Node.js, Terraform, Terragrunt, and global npm packages |
+| `make mise` | Install .NET, Java, Node.js, Terraform, Terragrunt, and global npm packages |
 
 The full setup does not upgrade packages that are already installed. Run `make brew` for that.
 
@@ -120,7 +120,7 @@ The full setup does not upgrade packages that are already installed. Run `make b
 | `git-delta`, `difftastic` | Diffs |
 | `bottom` (`btm`), `procs` | System monitor and `ps` replacement |
 | `tealdeer` (`tldr`), `tokei` (`loc`), `ouch` | Command examples, code statistics, compression |
-| `mise` | Java (Corretto), Node.js, Terraform, Terragrunt, and global npm packages, from `mise/config.toml`. Also reads each tool's version file in a project, such as `.java-version` or `.terraform-version` |
+| `mise` | .NET, Java (Corretto), Node.js, Terraform, Terragrunt, and global npm packages, from `mise/config.toml`. Also reads each tool's version file in a project, such as `global.json`, `.java-version` or `.terraform-version` |
 | `uv` | Python |
 
 ## Layout
@@ -143,7 +143,7 @@ The full setup does not upgrade packages that are already installed. Run `make b
 ## Customizing
 
 - **Packages:** edit `Brewfile`.
-- **Java, Node.js, Terraform, Terragrunt, global npm packages:** edit `mise/config.toml`, then run `make mise`.
+- **.NET, Java, Node.js, Terraform, Terragrunt, global npm packages:** edit `mise/config.toml`, then run `make mise`.
 - **VS Code extensions, computer name:** edit the values at the top of `setup.sh`.
 - **Shell config for every machine:** edit `zsh.env`.
 - **Shell config for one machine:** edit `~/.zshrc`. It is not tracked, and it only needs to keep the line that sources `zsh.env`. Installers that append to it no longer dirty the repo.

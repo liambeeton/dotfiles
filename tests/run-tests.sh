@@ -81,6 +81,7 @@ STUB
   cat > "$dir/mise" <<'STUB'
 #!/bin/sh
 echo "mise $*" >> "$STUB_LOG"
+[ "$1" = install ] && echo "mise install DOTNET_ROOT=${DOTNET_ROOT:-unset}" >> "$STUB_LOG"
 if [ "$1" = doctor ]; then
   echo "mise ran in $PWD" >> "$STUB_LOG"
   if [ "${FAKE_MISE_STATUS:-0}" != 0 ]; then
@@ -585,7 +586,7 @@ test_flow() {
     mkdir -p "$home/.cargo"
     echo "export CARGO_LOADED=yes" > "$home/.cargo/env"
     check "ANDROID_HOME expands" test "$(zsh_value ANDROID_HOME)" = "$home/Library/Android/sdk"
-    check "DOTNET_ROOT is Homebrew's" test "$(zsh_value DOTNET_ROOT)" = "/fake/opt/dotnet/libexec"
+    check_not "zsh.env leaves DOTNET_ROOT to mise" grep -q "DOTNET_ROOT=" "$REPO/zsh.env"
     check "GOROOT is Homebrew's" test "$(zsh_value GOROOT)" = "/fake/opt/go/libexec"
     check "PNPM_HOME follows HOME" test "$(zsh_value PNPM_HOME)" = "$home/Library/pnpm"
     check "cargo env sourced" test "$(zsh_value CARGO_LOADED)" = "yes"
@@ -615,8 +616,9 @@ test_flow() {
   check "brew step upgrades" in_sandbox bash "$REPO/setup.sh" brew
   check "brew upgrade ran" grep -q "brew upgrade" "$log"
   : > "$log"
-  check "mise step" in_sandbox bash "$REPO/setup.sh" mise
+  check "mise step" in_sandbox env DOTNET_ROOT=/old/dotnet bash "$REPO/setup.sh" mise
   check "mise step installs" grep -q "mise install" "$log"
+  check "mise step ignores old DOTNET_ROOT" grep -q "mise install DOTNET_ROOT=unset" "$log"
 }
 
 case "${1:-all}" in
